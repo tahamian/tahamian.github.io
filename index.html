@@ -1,154 +1,312 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Taha Mian | Senior Software Engineer</title>
+    <meta
+      name="description"
+      content="Taha Mian is a Senior Software Engineer at Mainspring Energy building telemetry data infrastructure and full-stack fleet tools."
+    />
+    <meta name="author" content="Taha Mian" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="canonical" href="https://tahamian.github.io/" />
 
-    <meta charset="utf-8">
-    <title>Taha Mian</title>
-    <meta name="description" content="Taha Mian - Software Engineer">
-    <meta name="author" content="Taha Mian">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Taha Mian" />
+    <meta property="og:title" content="Taha Mian | Senior Software Engineer" />
+    <meta
+      property="og:description"
+      content="Senior Software Engineer at Mainspring Energy building telemetry data infrastructure and full-stack fleet tools."
+    />
+    <meta property="og:url" content="https://tahamian.github.io/" />
+    <meta property="profile:first_name" content="Taha" />
+    <meta property="profile:last_name" content="Mian" />
+    <meta name="twitter:card" content="summary" />
 
-    <link href="//fonts.googleapis.com/css?family=Raleway:400,300,600" rel="stylesheet" type="text/css">
-    <link rel="stylesheet" href="css/normalize.css">
-    <link rel="stylesheet" href="css/skeleton.css">
-    <link rel="stylesheet" href="css/devicon.css">
-    <link rel="stylesheet" href="css/all.css">
-    <link href="lib/fontawesome/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap"
+    />
+    <link rel="stylesheet" href="assets/site.css" />
+    <script type="module" src="assets/projects.js"></script>
+    <script type="module" src="assets/analytics.js"></script>
 
-    <link rel="icon" type="image/png" href="images/favicon.png">
-    <script src="lib/axios.min.js"></script>
-    <script src="lib/react.js"></script>
-    <script src="lib/react-dom.js"></script>
-    <script src="lib/buttons.js"></script>
-</head>
-<script>
-    window.onload = function()
-    {
-        class Projects extends React.Component
-        {
-            render() {
-                var items = this.props.projects.map(function(elem){
-                    return React.createElement('a', {key: elem['name'].toString(), className: 'project-card', href: elem['url'].toString()},
-                        React.createElement('div', {className: 'project-header'},
-                            React.createElement('span', {className: 'project-name'},
-                                React.createElement('b', null, capitalizeFirstLetter(elem['name'].toString())),
-                                React.createElement('i', {className: 'fa fa-fw fa-external-link'}, '')
-                            ),
-                            elem['language']
-                                ? React.createElement('code', {className: 'project-lang'}, elem['language'])
-                                : null
-                        ),
-                        elem['description']
-                            ? React.createElement('p', {className: 'project-desc'}, elem['description'])
-                            : null,
-                        React.createElement('p', {className: 'project-date'},
-                            React.createElement('i', {className: 'fa fa-clock-o'}, ''),
-                            ' Updated ' + elem['updated_at']
-                        )
-                    );
-                });
-                return React.createElement('div', {className: 'projects-grid'}, items);
-            }
-        }
-        axios.get('https://api.github.com/users/tahamian/repos')
-            .then(function (response){
-                return response.data
-                    .sort(function(a, b) {
-                        return new Date(b.updated_at) - new Date(a.updated_at);
-                    })
-                    .map(function(proj) {
-                        return {
-                            name : proj.name,
-                            url: proj.html_url,
-                            language: proj.language,
-                            description : proj.description,
-                            updated_at: new Date(proj.updated_at).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-                        }
-                    });
-            })
-            .catch(function(error){
-                document.getElementById('root').innerHTML = '<p class="error-msg">Could not load projects. Please try again later.</p>';
-                return null;
-            })
-            .then(function(result){
-                if (result) {
-                    ReactDOM.render(
-                        React.createElement(Projects, { projects: result }),
-                        document.getElementById('root')
-                    );
-                }
-            });
-    };
-    function capitalizeFirstLetter(string) {
-        return string.charAt(0).toUpperCase() + string.slice(1);
-    }
-</script>
-<body>
-<div class="container site-container">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Taha Mian",
+        "url": "https://tahamian.github.io/",
+        "jobTitle": "Senior Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "Mainspring Energy" },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "McMaster University" },
+        "sameAs": ["https://github.com/tahamian", "https://www.linkedin.com/in/taha-mian-ab83681b1"]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Icon sprite: referenced with <use href="#icon-..."> below. -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path
+          d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+        />
+      </symbol>
+      <symbol id="icon-linkedin" viewBox="0 0 24 24">
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect x="2" y="9" width="4" height="12" />
+        <circle cx="4" cy="4" r="2" />
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+        <path d="m7 10 5 5 5-5" />
+        <path d="M12 15V3" />
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="m22 6-10 7L2 6" />
+      </symbol>
+      <symbol id="icon-external" viewBox="0 0 24 24">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+        <path d="M15 3h6v6" />
+        <path d="M10 14 21 3" />
+      </symbol>
+      <symbol id="icon-education" viewBox="0 0 24 24">
+        <path d="M22 10v6" />
+        <path d="M2 10l10-5 10 5-10 5z" />
+        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+      </symbol>
+    </svg>
 
-    <header class="site-header">
-        <h5 class="site-name">Taha <b>Mian</b></h5>
-        <h6 class="site-title"><b>Software Engineer</b></h6>
-    </header>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <nav class="social-links">
-        <a href="https://github.com/tahamian" class="social-link">
-            <i class="fa fa-github"></i> GitHub
+    <div class="site-container">
+      <header class="site-header">
+        <h1 class="site-name">Taha <b>Mian</b></h1>
+        <p class="site-title">Senior Software Engineer at Mainspring Energy</p>
+        <p class="site-tagline">
+          I build telemetry data infrastructure and the full-stack tools that keep a fleet of
+          generators running.
+        </p>
+      </header>
+
+      <nav class="social-links" aria-label="Contact and profiles">
+        <a href="https://github.com/tahamian" class="social-link" rel="me">
+          <svg class="icon" aria-hidden="true"><use href="#icon-github" /></svg>
+          GitHub
         </a>
         <a href="pdf/resume.pdf" class="social-link">
-            <i class="fa fa-download"></i> Resume
+          <svg class="icon" aria-hidden="true"><use href="#icon-download" /></svg>
+          Resume
         </a>
-        <a href="https://www.linkedin.com/in/taha-mian-ab83681b1" class="social-link">
-            <i class="fa fa-linkedin"></i> LinkedIn
+        <a href="https://www.linkedin.com/in/taha-mian-ab83681b1" class="social-link" rel="me">
+          <svg class="icon" aria-hidden="true"><use href="#icon-linkedin" /></svg>
+          LinkedIn
         </a>
         <a href="mailto:taha.m.mian@gmail.com" class="social-link">
-            <i class="fa fa-envelope"></i> Email
+          <svg class="icon" aria-hidden="true"><use href="#icon-mail" /></svg>
+          Email
         </a>
-    </nav>
+      </nav>
 
-    <hr>
+      <main id="main">
+        <section class="section" aria-labelledby="about-heading">
+          <h2 class="section-heading" id="about-heading">About Me</h2>
+          <div class="article">
+            <p>
+              Hi, my name is <b>Taha Mian</b> &mdash; welcome to my website. I am a Senior Software
+              Engineer at Mainspring Energy and hold a degree in Software Engineering (Co-op) from
+              <a href="https://www.mcmaster.ca">McMaster University</a>.
+            </p>
+            <p>
+              In my spare time, I love playing sports, my favourite being basketball. I enjoy
+              challenging myself and I often complete coding challenges. Download my
+              <a href="pdf/resume.pdf">resume</a> if you're interested in learning more.
+            </p>
+          </div>
+        </section>
 
-    <section class="section">
-        <h6 class="section-heading">About Me</h6>
-        <p class="article">
-            Hi, my name is <b>Taha Mian</b> &mdash; welcome to my website.
-            I am a Senior Software Engineer at Mainspring Energy and hold a degree in Software Engineering (CO-OP) from <a href="https://www.mcmaster.ca">McMaster University</a>.
-            <br/><br/>
-            In my spare time, I love playing sports, my favourite being basketball. I enjoy challenging myself and I often complete coding challenges. I'm a motivated individual and I strive for the best.
-            Download my <a href="pdf/resume.pdf">resume</a> if you're interested in learning more.
-        </p>
-    </section>
+        <section class="section" aria-labelledby="experience-heading">
+          <h2 class="section-heading" id="experience-heading">Experience</h2>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Senior Software Engineer</h3>
+                <p class="timeline-dates">Oct 2023 &ndash; Present</p>
+              </div>
+              <p class="timeline-org">Mainspring Energy</p>
+              <p class="timeline-desc">
+                Own the in-house C++ time-series database for generator telemetry, the Parquet and
+                MQTT pipelines feeding BigQuery, a real-time fleet-management app (React, GraphQL,
+                GCP), centralized access control with OpenFGA, and over-the-air updates.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Software Engineer III</h3>
+                <p class="timeline-dates">Mar 2022 &ndash; Oct 2023</p>
+              </div>
+              <p class="timeline-org">Lever</p>
+              <p class="timeline-desc">
+                Automated candidate-pipeline customization, cutting related support tickets by 95%,
+                and built a self-service framework for per-region GDPR/CCPA data rules.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Software Engineer</h3>
+                <p class="timeline-dates">May 2019 &ndash; Feb 2022</p>
+              </div>
+              <p class="timeline-org">Evertz Microsystems</p>
+              <p class="timeline-desc">
+                Automated VM provisioning across VMware and AWS, taking deployments from 6 months to
+                2 weeks, and built services for Evertz's first SaaS product on AWS Lambda.
+              </p>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-header">
+                <h3 class="timeline-role">Software Engineer (Co-op)</h3>
+                <p class="timeline-dates">May 2017 &ndash; Apr 2018</p>
+              </div>
+              <p class="timeline-org">Loblaw Companies Limited</p>
+              <p class="timeline-desc">
+                Built a D3.js and Vue.js dashboard modelling batch processes at PC Bank and
+                automated production-issue reporting.
+              </p>
+            </li>
+          </ol>
+        </section>
 
-    <hr>
+        <section class="section" aria-labelledby="projects-heading">
+          <h2 class="section-heading" id="projects-heading">Projects on GitHub</h2>
+          <p
+            class="projects-status"
+            id="projects-status"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <!-- Fallback list: assets/projects.js replaces it with live data from GitHub,
+               newest first. It stays as-is if the request fails or JavaScript is off. -->
+          <ul class="projects-grid" id="projects-list">
+            <li class="project-card">
+              <div class="project-header">
+                <h3 class="project-name">
+                  <a href="https://github.com/tahamian/autograder">
+                    Autograder
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                  </a>
+                </h3>
+                <ul class="project-tags">
+                  <li>Go</li>
+                  <li>TypeScript</li>
+                  <li>Python</li>
+                </ul>
+              </div>
+              <p class="project-desc">
+                A full-stack autograding platform used by 140+ first-year McMaster Engineering
+                students. Submissions run in sandboxed Docker containers with no network access and
+                strict resource limits.
+              </p>
+            </li>
+            <li class="project-card">
+              <div class="project-header">
+                <h3 class="project-name">
+                  <a href="https://github.com/tahamian/TorrentVue">
+                    TorrentVue
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                  </a>
+                </h3>
+                <ul class="project-tags">
+                  <li>Vue</li>
+                </ul>
+              </div>
+              <p class="project-desc">A better torrent client, built with Vue.</p>
+            </li>
+            <li class="project-card">
+              <div class="project-header">
+                <h3 class="project-name">
+                  <a href="https://github.com/tahamian/DJS">
+                    DJS
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                  </a>
+                </h3>
+                <ul class="project-tags">
+                  <li>Node.js</li>
+                  <li>JavaScript</li>
+                </ul>
+              </div>
+              <p class="project-desc">
+                A shared jukebox: a Node.js server plays music while everyone in the room votes from
+                a web page, and the song with the most votes plays next.
+              </p>
+            </li>
+            <li class="project-card">
+              <div class="project-header">
+                <h3 class="project-name">
+                  <a href="https://github.com/tahamian/Castle-Town">
+                    Castle Town
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                  </a>
+                </h3>
+                <ul class="project-tags">
+                  <li>C#</li>
+                </ul>
+              </div>
+              <p class="project-desc">
+                A town simulation game where you rule as dictator and manage resources to keep your
+                town from being destroyed.
+              </p>
+            </li>
+            <li class="project-card">
+              <div class="project-header">
+                <h3 class="project-name">
+                  <a href="https://github.com/tahamian/TheCursorBar">
+                    TheCursorBar
+                    <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+                  </a>
+                </h3>
+                <ul class="project-tags">
+                  <li>Java</li>
+                  <li>Android</li>
+                </ul>
+              </div>
+              <p class="project-desc">
+                An Android app inspired by the MacBook Pro Touch Bar that connects your phone to a
+                Windows computer to launch applications and trigger keyboard shortcuts.
+              </p>
+            </li>
+          </ul>
+          <p class="projects-more">
+            <a href="https://github.com/tahamian?tab=repositories">
+              View everything on GitHub
+              <svg class="icon" aria-hidden="true"><use href="#icon-external" /></svg>
+            </a>
+          </p>
+        </section>
 
-    <section class="section">
-        <h6 class="section-heading">Education</h6>
-        <div class="education-item">
-            <div class="education-school"><i class="fa fa-graduation-cap"></i> McMaster University</div>
-            <div class="education-degree">Bachelor of Software Engineering (CO-OP)</div>
-        </div>
-    </section>
+        <section class="section" aria-labelledby="education-heading">
+          <h2 class="section-heading" id="education-heading">Education</h2>
+          <div class="education-item">
+            <h3 class="education-school">
+              <svg class="icon" aria-hidden="true"><use href="#icon-education" /></svg>
+              McMaster University
+            </h3>
+            <p class="education-degree">
+              Bachelor of Engineering, Software Engineering (Co-op) &middot; 2014 &ndash; 2019
+            </p>
+          </div>
+        </section>
+      </main>
 
-    <hr>
-
-    <section class="section">
-        <h6 class="section-heading">Projects on GitHub</h6>
-        <div id="root">
-            <div class="spinner-container">
-                <div class="spinner"></div>
-                <p class="spinner-text">Loading projects...</p>
-            </div>
-        </div>
-    </section>
-
-    <hr>
-
-    <footer class="site-footer">
-        <a class="github-button" href="https://github.com/tahamian/personal-site/fork" data-icon="octicon-repo-forked" data-size="large" aria-label="Fork tahamian/personal-site on GitHub">Fork Me on Github</a>
-        <a class="github-button" href="https://github.com/tahamian/personal-site/issues" data-icon="octicon-issue-opened" data-size="large" aria-label="Issue tahamian/personal-site on GitHub">Submit an Issue</a>
-    </footer>
-
-</div>
-
-</body>
+      <footer class="site-footer">
+        <a href="https://github.com/tahamian/tahamian.github.io">Source on GitHub</a>
+        <a href="https://github.com/tahamian/tahamian.github.io/issues">Report an issue</a>
+      </footer>
+    </div>
+  </body>
 </html>
