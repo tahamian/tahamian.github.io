@@ -49,7 +49,7 @@ EU/UK visitors.
 
 ## Deployment
 
-GitHub Pages serves the `main` branch as-is, so pushing to `main` deploys the site within a minute
+GitHub Pages serves the `master` branch as-is, so pushing to `master` deploys the site within a minute
 or two.
 
 ## Checks
