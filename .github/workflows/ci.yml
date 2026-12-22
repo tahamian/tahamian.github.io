@@ -24,4 +24,4 @@ jobs:
         uses: lycheeverse/lychee-action@v2
         with:
           # LinkedIn blocks automated requests, so its links can't be verified.
-          args: --no-progress --exclude linkedin.com --exclude fonts.gstatic.com index.html README.md
+          args: --no-progress --exclude-loopback --exclude linkedin.com --exclude fonts.gstatic.com index.html README.md
