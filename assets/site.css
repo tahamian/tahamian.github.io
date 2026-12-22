@@ -213,13 +213,6 @@ a:hover {
   font-weight: 700;
 }
 
-.site-tagline {
-  max-width: 34rem;
-  margin: 0.6rem auto 0;
-  color: var(--color-text-muted);
-  font-size: 0.975rem;
-}
-
 /* Contact and profile links ---------------------------------------------- */
 
 .social-links {
